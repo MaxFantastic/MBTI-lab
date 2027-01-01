@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#F5F5F7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="MBTI 测评">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="description" content="TYPE · MBTI — 轻量 28 题人格测评，约 3 分钟完成，一键生成高清人格档案卡片，支持离线与 iPhone 主屏幕安装。">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="./styles.css">
+  <title>TYPE · MBTI — 轻量人格测评</title>
+</head>
+<body>
+  <div id="app" class="app" data-view="home">
+    <!-- Floating Translucent Navigation Bar -->
+    <header class="topbar" role="banner">
+      <div class="topbar-inner">
+        <button id="navHomeBtn" class="brand-btn" type="button" aria-label="返回首页">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none">
+              <rect x="3" y="10" width="3" height="10" rx="1.5" fill="currentColor"/>
+              <rect x="8" y="6" width="3" height="14" rx="1.5" fill="currentColor" opacity="0.72"/>
+              <rect x="13" y="4" width="3" height="16" rx="1.5" fill="currentColor"/>
+              <rect x="18" y="9" width="3" height="11" rx="1.5" fill="currentColor" opacity="0.72"/>
+            </svg>
+          </span>
+          <span class="brand-wordmark">TYPE <span class="brand-dot" aria-hidden="true">·</span> MBTI</span>
+        </button>
+
+        <div class="topbar-center">
+          <span id="navQuizCounter" class="nav-counter tabular" hidden>01 / 28</span>
+        </div>
+
+        <div class="topbar-right">
+          <button id="navActionBtn" class="nav-link-btn" type="button" hidden>退出</button>
+        </div>
+      </div>
+
+      <div id="progressTrack" class="progress-track" role="progressbar" aria-label="测评进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="4" hidden>
+        <div id="progressFill" class="progress-fill"></div>
+      </div>
+    </header>
+
+    <main class="main" id="mainContent">
+      <!-- ==================== VIEW 1: HOME ==================== -->
+      <section id="viewHome" class="view view-home is-active" aria-labelledby="homeTitle">
+        <div class="swiss-hero">
+          <div class="hero-copy">
+            <p class="eyebrow">PERSONALITY INDEX · 28 ITEMS</p>
+            <h1 id="homeTitle" class="hero-title">
+              认识你的<br>性格底色
+            </h1>
+            <p class="hero-lead">
+              28 道日常情境直觉题，大约 3 分钟。<br class="desktop-br">
+              回答没有对错，完成后生成你的四维光谱与可保存的「人格档案卡片」。
+            </p>
+
+            <div class="hero-cta-row">
+              <button id="startBtn" class="btn btn-primary btn-lg" type="button">
+                <span>开始测评</span>
+                <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M4 10h12M11 5l5 5-5 5"/>
+                </svg>
+              </button>
+            </div>
+
+            <div id="homeSecondaryActions" class="hero-secondary-row" hidden>
+              <button id="resumeBtn" class="btn btn-tinted" type="button" hidden>继续上次进度</button>
+              <button id="lastResultBtn" class="btn btn-ghost" type="button" hidden>查看上次结果</button>
+            </div>
+          </div>
+
+          <aside class="hero-spec-panel" aria-label="测评概览">
+            <div class="spec-grid">
+              <div class="spec-cell">
+                <span class="spec-num tabular">28</span>
+                <span class="spec-label">精选情境题</span>
+              </div>
+              <div class="spec-cell">
+                <span class="spec-num tabular">03<small>min</small></span>
+                <span class="spec-label">预计耗时</span>
+              </div>
+              <div class="spec-cell">
+                <span class="spec-num tabular">16</span>
+                <span class="spec-label">人格档案类型</span>
+              </div>
+              <div class="spec-cell">
+                <span class="spec-num tabular">100<small>%</small></span>
+                <span class="spec-label">本地计算隐私</span>
+              </div>
+            </div>
+
+            <div class="spec-axes-preview" aria-hidden="true">
+              <div class="mini-axis"><span>E</span><span class="mini-bar"><i style="width: 68%"></i></span><span>I</span></div>
+              <div class="mini-axis"><span>S</span><span class="mini-bar"><i style="width: 36%"></i></span><span>N</span></div>
+              <div class="mini-axis"><span>T</span><span class="mini-bar"><i style="width: 74%"></i></span><span>F</span></div>
+              <div class="mini-axis"><span>J</span><span class="mini-bar"><i style="width: 58%"></i></span><span>P</span></div>
+            </div>
+          </aside>
+        </div>
+
+        <section class="home-dimensions" aria-label="四个评估维度">
+          <div class="section-rule-head">
+            <span class="eyebrow">DIMENSIONS</span>
+            <span class="section-note">7 级李克特量表 · 离线可用</span>
+          </div>
+          <div class="dimensions-grid">
+            <article class="dim-card">
+              <div class="dim-code">E / I</div>
+              <h2 class="dim-title">能量来源</h2>
+              <p class="dim-desc">从外部互动中获取活力，还是在独处沉淀中充电。</p>
+            </article>
+            <article class="dim-card">
+              <div class="dim-code">S / N</div>
+              <h2 class="dim-title">信息获取</h2>
+              <p class="dim-desc">聚焦具象事实与当下细节，还是捕捉规律与未来可能。</p>
+            </article>
+            <article class="dim-card">
+              <div class="dim-code">T / F</div>
+              <h2 class="dim-title">决策偏好</h2>
+              <p class="dim-desc">优先依托逻辑与客观标准，还是考量情绪与价值共鸣。</p>
+            </article>
+            <article class="dim-card">
+              <div class="dim-code">J / P</div>
+              <h2 class="dim-title">生活节奏</h2>
+              <p class="dim-desc">喜欢提前规划与清晰收尾，还是保持弹性随势调整。</p>
+            </article>
+          </div>
+        </section>
+
+        <footer class="home-footer">
+          <p>纯前端静态运行 · 所有作答仅保存在你的设备本地，不上传任何服务器</p>
+          <p class="footer-note">本测评用于日常自我探索与交流参考，不构成专业心理诊断</p>
+        </footer>
+      </section>
+
+      <!-- ==================== VIEW 2: QUIZ ==================== -->
+      <section id="viewQuiz" class="view view-quiz" aria-label="测评答题" hidden>
+        <div class="quiz-stage">
+          <div id="quizCard" class="quiz-card">
+            <div class="quiz-meta-row">
+              <span id="quizStep" class="eyebrow tabular">问题 01</span>
+              <span id="quizAxisLabel" class="axis-tag">能量来源 · E / I</span>
+            </div>
+
+            <h2 id="quizQuestion" class="quiz-question">
+              正在加载题目…
+            </h2>
+
+            <div class="likert-wrap">
+              <div id="likertGroup" class="likert-group" role="radiogroup" aria-label="同意程度">
+                <!-- Buttons rendered by js/app.js -->
+              </div>
+              <div class="likert-anchors" aria-hidden="true">
+                <span class="anchor-agree">非常同意</span>
+                <span class="anchor-neutral">中立</span>
+                <span class="anchor-disagree">非常不同意</span>
+              </div>
+            </div>
+
+            <p id="quizSelectionHint" class="quiz-hint tabular" aria-live="polite">已完成 0 / 28 题</p>
+          </div>
+
+          <div class="quiz-nav-row">
+            <button id="prevBtn" class="btn btn-secondary" type="button" disabled>
+              <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12.5 5l-5 5 5 5"/>
+              </svg>
+              <span>上一题</span>
+            </button>
+
+            <button id="quizResetBtn" class="btn btn-quiet" type="button">重新开始</button>
+
+            <button id="nextBtn" class="btn btn-secondary" type="button" disabled>下一题</button>
+          </div>
+
+          <p class="quiz-kbd-tip" aria-hidden="true">键盘支持：数字键 1–7 选择 · ← 返回上一题</p>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 3: RESULT ==================== -->
+      <section id="viewResult" class="view view-result" aria-label="测评结果" hidden>
+        <div id="sharedBanner" class="shared-banner" hidden>
+          <span>正在查看好友分享的人格档案</span>
+          <button id="sharedBannerBtn" class="btn btn-primary btn-sm" type="button">我也测一次</button>
+        </div>
+
+        <!-- Result Hero -->
+        <article class="result-hero">
+          <div class="result-hero-main">
+            <p id="resultGroupBadge" class="group-badge">NT · 分析家 · Analysts</p>
+            <h1 id="resultCode" class="result-code">ENTJ</h1>
+            <div class="result-name-row">
+              <span id="resultName" class="result-name">指挥官</span>
+              <span id="resultEnName" class="result-en-name">Commander</span>
+            </div>
+            <p id="resultTagline" class="result-tagline"></p>
+            <div id="resultKeywords" class="keyword-row"></div>
+          </div>
+
+          <div class="result-hero-aside">
+            <div id="resultEmblem" class="emblem-frame"></div>
+            <span class="emblem-caption">四维几何特征</span>
+          </div>
+        </article>
+
+        <!-- Primary Action Bar -->
+        <div class="result-actions">
+          <button id="openCardBtn" class="btn btn-primary btn-lg" type="button">
+            <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="14" height="14" rx="3"/>
+              <path d="M10 7v6M7 10l3 3 3-3"/>
+            </svg>
+            <span>生成并保存卡片</span>
+          </button>
+          <button id="copyShareBtn" class="btn btn-secondary btn-lg" type="button">
+            <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M8.5 11.5a3.5 3.5 0 0 0 5 0l2-2a3.5 3.5 0 0 0-5-5l-1 1"/>
+              <path d="M11.5 8.5a3.5 3.5 0 0 0-5 0l-2 2a3.5 3.5 0 0 0 5 5l1-1"/>
+            </svg>
+            <span>复制结果摘要</span>
+          </button>
+          <button id="retakeBtn" class="btn btn-ghost btn-lg" type="button">重新测评</button>
+        </div>
+
+        <!-- Overview + 4 Dimensions -->
+        <div class="result-grid">
+          <section class="panel panel-summary" aria-labelledby="summaryHeading">
+            <p id="summaryHeading" class="eyebrow">PROFILE OVERVIEW</p>
+            <p id="resultSummary" class="summary-text"></p>
+            <ul id="resultTraits" class="trait-list"></ul>
+          </section>
+
+          <section class="panel panel-axes" aria-labelledby="axesHeading">
+            <div class="panel-head-row">
+              <p id="axesHeading" class="eyebrow">DIMENSION SPECTRUM</p>
+              <span class="panel-note">28 题倾向分布</span>
+            </div>
+            <div id="resultAxes" class="axes-stack"></div>
+          </section>
+        </div>
+
+        <!-- Strengths / Blindspots -->
+        <div class="result-grid result-grid-even">
+          <section class="panel" aria-labelledby="strengthsHeading">
+            <p id="strengthsHeading" class="eyebrow">STRENGTHS</p>
+            <h2 class="panel-title">核心优势</h2>
+            <ul id="resultStrengths" class="clean-list list-strength"></ul>
+          </section>
+
+          <section class="panel" aria-labelledby="blindspotsHeading">
+            <p id="blindspotsHeading" class="eyebrow">BLINDSPOTS</p>
+            <h2 class="panel-title">潜在盲区</h2>
+            <ul id="resultBlindspots" class="clean-list list-blindspot"></ul>
+          </section>
+        </div>
+
+        <!-- Work style & Matches -->
+        <div class="result-grid result-grid-even">
+          <section class="panel" aria-labelledby="workHeading">
+            <p id="workHeading" class="eyebrow">WORK &amp; RHYTHM</p>
+            <h2 class="panel-title">学习与协作节奏</h2>
+            <p id="resultWorkStyle" class="body-text"></p>
+          </section>
+
+          <section class="panel" aria-labelledby="matchHeading">
+            <p id="matchHeading" class="eyebrow">COMPLEMENTARY TYPES</p>
+            <h2 class="panel-title">默契互补类型</h2>
+            <div id="resultMatches" class="match-list"></div>
+          </section>
+        </div>
+
+        <footer class="result-footer">
+          <p>结果仅作自我观察与轻松交流参考，人比任何四个字母都更立体。</p>
+        </footer>
+      </section>
+    </main>
+  </div>
+
+  <!-- ==================== SHARE CARD MODAL ==================== -->
+  <div id="cardModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="cardModalTitle" hidden>
+    <div id="cardModalBackdrop" class="modal-backdrop"></div>
+    <div class="modal-sheet">
+      <div class="modal-grabber" aria-hidden="true"></div>
+      <div class="modal-header">
+        <div>
+          <h2 id="cardModalTitle" class="modal-title">人格档案卡片</h2>
+          <p class="modal-subtitle">1080 × 1440 高清 PNG · 适合保存与分享</p>
+        </div>
+        <button id="cardModalClose" class="icon-close-btn" type="button" aria-label="关闭弹窗">
+          <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+            <path d="M5 5l10 10M15 5L5 15"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <div class="card-preview-stage">
+          <img id="cardPreviewImg" class="card-preview-img" alt="人格档案卡片预览">
+          <div id="cardPreviewStatus" class="card-preview-status">正在生成高清卡片…</div>
+        </div>
+
+        <div class="card-controls">
+          <div class="control-group">
+            <label for="cardNicknameInput" class="control-label">卡片署名（可选）</label>
+            <input id="cardNicknameInput" class="text-input" type="text" maxlength="20" placeholder="例如：你的昵称">
+          </div>
+
+          <div class="control-group">
+            <span class="control-label">卡片版式</span>
+            <div class="segmented" role="group" aria-label="卡片版式">
+              <button id="cardThemeLight" class="seg-btn is-active" type="button" aria-pressed="true">浅色画报</button>
+              <button id="cardThemeDark" class="seg-btn" type="button" aria-pressed="false">深色暗房</button>
+            </div>
+          </div>
+
+          <button id="downloadCardBtn" class="btn btn-primary btn-lg btn-block" type="button">保存高清 PNG</button>
+          <p id="shareCardHint" class="control-hint">点击保存即可下载 1080 × 1440 高清 PNG；手机端也可长按卡片直接存图。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Inline Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script defer src="./data/questions.js"></script>
+  <script defer src="./data/types.js"></script>
+  <script defer src="./js/scoring.js"></script>
+  <script defer src="./js/card-generator.js"></script>
+  <script defer src="./js/app.js"></script>
+</body>
+</html>
